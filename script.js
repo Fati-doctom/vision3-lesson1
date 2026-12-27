@@ -86,6 +86,34 @@ function renderSentences() {
   });
 }
 
+// ---- مکالمه کامل ----
+function renderFullConversation() {
+  const el = $('#fullConversationText');
+  if (el && window.lessonData && window.lessonData.conversationFull) {
+    el.textContent = window.lessonData.conversationFull;
+  }
+}
+
+// ---- مکالمه جمله به جمله ----
+function renderConversationSentences() {
+  const container = $('#conversationSentenceList');
+  if (!container || !window.lessonData || !window.lessonData.conversationSentences) return;
+  container.innerHTML = '';
+  window.lessonData.conversationSentences.forEach((s, idx) => {
+    const item = document.createElement('div');
+    item.className = 'sentence-item';
+    item.innerHTML = `
+      <div class="sentence-en">${idx + 1}. ${s.en}</div>
+      <div class="sentence-fa">${s.fa}</div>
+      <div class="sentence-words">
+        ${s.words.map(w => `<div class="word-row"><span class="w-en">${w.en}</span><span class="w-fa">${w.fa}</span></div>`).join('')}
+      </div>
+    `;
+    item.addEventListener('click', () => item.classList.toggle('open'));
+    container.appendChild(item);
+  });
+}
+
 // ---- فلش‌کارت ----
 let currentCard = 0;
 const flashcards = window.lessonData ? window.lessonData.vocabulary : [];
@@ -256,6 +284,8 @@ window.addEventListener('DOMContentLoaded', () => {
   updateProgress();
   renderFullReading();
   renderSentences();
+  renderFullConversation();
+  renderConversationSentences();
   renderCard();
   renderFillBlanks();
   renderQuiz();
