@@ -29,6 +29,7 @@
   <nav class="tabs">
     <button class="tab active" data-tab="reading-full">📖 ریدینگ کامل</button>
     <button class="tab" data-tab="reading-sentence">🔍 ریدینگ جمله‌به‌جمله</button>
+    <button class="tab" data-tab="conversation">💬 مکالمه</button>
     <button class="tab" data-tab="flashcards">🃏 فلش‌کارت</button>
     <button class="tab" data-tab="fill-blanks">✏️ جای خالی</button>
     <button class="tab" data-tab="quiz">📝 آزمون</button>
@@ -48,6 +49,19 @@
         <h2>ریدینگ جمله‌به‌جمله</h2>
         <p class="hint">روی هر جمله کلیک کنید تا معنی و کلمات مهم آن ظاهر شود.</p>
         <div id="sentenceList" class="sentence-list"></div>
+      </div>
+    </section>
+
+    <section id="conversation" class="tab-content">
+      <div class="card">
+        <h2>مکالمه (Conversation)</h2>
+        <p class="hint">متن کامل مکالمه</p>
+        <div id="fullConversationText" class="full-reading ltr"></div>
+      </div>
+      <div class="card" style="margin-top:1rem;">
+        <h2>مکالمه جمله‌به‌جمله</h2>
+        <p class="hint">روی هر جمله کلیک کنید تا معنی و کلمات مهم آن ظاهر شود.</p>
+        <div id="conversationSentenceList" class="sentence-list"></div>
       </div>
     </section>
 
