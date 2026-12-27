@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: Sense of Appreciation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-decor"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="badge">Vision 3</span>
+        <h1>Lesson 1: Sense of Appreciation</h1>
+        <p class="subtitle">درس اول: حس قدردانی</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" title="حالت شب/روز">🌙</button>
+        <button id="printBtn" class="icon-btn" title="چاپ">🖨️</button>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="reading-full">📖 ریدینگ کامل</button>
+    <button class="tab" data-tab="reading-sentence">🔍 ریدینگ جمله‌به‌جمله</button>
+    <button class="tab" data-tab="flashcards">🃏 فلش‌کارت</button>
+    <button class="tab" data-tab="fill-blanks">✏️ جای خالی</button>
+    <button class="tab" data-tab="quiz">📝 آزمون</button>
+    <button class="tab" data-tab="grammar">📐 گرامر</button>
+  </nav>
+
+  <main class="container">
+    <section id="reading-full" class="tab-content active">
+      <div class="card">
+        <h2>Respect your Parents</h2>
+        <div id="fullReadingText" class="full-reading ltr"></div>
+      </div>
+    </section>
+
+    <section id="reading-sentence" class="tab-content">
+      <div class="card">
+        <h2>ریدینگ جمله‌به‌جمله</h2>
+        <p class="hint">روی هر جمله کلیک کنید تا معنی و کلمات مهم آن ظاهر شود.</p>
+        <div id="sentenceList" class="sentence-list"></div>
+      </div>
+    </section>
+
+    <section id="flashcards" class="tab-content">
+      <div class="card">
+        <h2>فلش‌کارت واژگان</h2>
+        <div class="flashcard-area">
+          <div id="flashcard" class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <span id="fcWord" class="fc-word ltr"></span>
+                <button id="speakWord" class="speak-btn" title="تلفظ">🔊</button>
+              </div>
+              <div class="flashcard-back">
+                <span id="fcMeaning" class="fc-meaning"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button id="prevCard" class="btn">قبلی</button>
+          <button id="flipCard" class="btn primary">برگرداندن</button>
+          <button id="nextCard" class="btn">بعدی</button>
+        </div>
+        <div class="flashcard-meta">
+          <span id="fcCounter">1 / 1</span>
+          <button id="knowBtn" class="btn small success">می‌دانم</button>
+          <button id="dontKnowBtn" class="btn small danger">نمی‌دانم</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="fill-blanks" class="tab-content">
+      <div class="card">
+        <h2>تمرین جای خالی</h2>
+        <div id="fillBlanksContainer"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="tab-content">
+      <div class="card">
+        <h2>آزمون چهارگزینه‌ای</h2>
+        <div id="quizContainer"></div>
+        <button id="checkQuiz" class="btn primary">تصحیح آزمون</button>
+        <div id="quizResult" class="quiz-result"></div>
+      </div>
+    </section>
+
+    <section id="grammar" class="tab-content">
+      <div class="card">
+        <h2>گرامر درس ۱</h2>
+        <div id="grammarContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>ساخته‌شده برای دانش‌آموزان پایه دوازدهم | Vision 3</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
