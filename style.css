@@ -1,0 +1,362 @@
+:root {
+  --bg: #f4f7f4;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #6d28d9;
+  --primary-light: #ede9fe;
+  --accent: #16a34a;
+  --accent-light: #dcfce7;
+  --danger: #dc2626;
+  --border: #e5e7eb;
+  --shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+body.dark {
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --primary: #a78bfa;
+  --primary-light: #312e81;
+  --accent: #34d399;
+  --accent-light: #064e3b;
+  --border: #374151;
+  --shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  min-height: 100vh;
+  position: relative;
+}
+
+.ltr { direction: ltr; text-align: left; }
+
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(109,40,217,0.12), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(22,163,74,0.14), transparent 45%);
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  padding: 1rem 1.5rem 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand h1 { font-size: 1.3rem; }
+.brand .subtitle { font-size: 0.9rem; opacity: 0.9; }
+
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.header-actions { display: flex; gap: 0.5rem; }
+
+.icon-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.35); }
+
+.progress-bar-wrap {
+  height: 5px;
+  background: rgba(255,255,255,0.25);
+  margin-top: 0.8rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  transition: width 0.4s;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: 1000px;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+}
+
+.tab {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: 0.2s;
+}
+.tab:hover { border-color: var(--primary); }
+.tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 1.2rem auto 2rem;
+  padding: 0 1rem;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card h2 {
+  color: var(--primary);
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+.full-reading {
+  white-space: pre-line;
+  line-height: 2.1;
+  font-size: 1.05rem;
+  padding: 1rem;
+  background: var(--primary-light);
+  border-radius: 12px;
+}
+
+.sentence-list { display: flex; flex-direction: column; gap: 0.9rem; }
+
+.sentence-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  background: var(--card);
+}
+.sentence-item:hover { border-color: var(--primary); }
+.sentence-item.open { border-color: var(--accent); background: var(--accent-light); }
+
+.sentence-en {
+  direction: ltr;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sentence-fa {
+  margin-top: 0.6rem;
+  color: var(--primary);
+  font-size: 0.95rem;
+  display: none;
+}
+.sentence-item.open .sentence-fa { display: block; }
+
+.sentence-words {
+  margin-top: 0.7rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: 1px dashed var(--border);
+  padding-top: 0.6rem;
+}
+.sentence-item.open .sentence-words { display: flex; }
+
+.word-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0.6rem;
+  background: var(--card);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.word-row .w-en { direction: ltr; font-weight: 600; color: var(--accent); }
+.word-row .w-fa { color: var(--muted); }
+
+.flashcard-area { display: flex; justify-content: center; margin: 1.5rem 0; }
+
+.flashcard {
+  width: 300px;
+  height: 200px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+.flashcard-front {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+}
+.flashcard-back {
+  background: var(--card);
+  border: 2px solid var(--primary);
+  transform: rotateY(180deg);
+  color: var(--primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.fc-word { font-size: 1.4rem; font-weight: 700; }
+.speak-btn {
+  margin-top: 0.6rem;
+  background: rgba(255,255,255,0.25);
+  border: none;
+  color: #fff;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.flashcard-controls, .flashcard-meta {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+.btn:hover { border-color: var(--primary); }
+.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary:hover { opacity: 0.9; }
+.btn.small { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+.btn.success { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.fill-item {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--primary-light);
+}
+.fill-item input {
+  font-family: inherit;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 0 0.3rem;
+  direction: ltr;
+}
+.fill-item .feedback { margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; }
+.fill-item .feedback.ok { color: var(--accent); }
+.fill-item .feedback.no { color: var(--danger); }
+.fill-item .hint-word { color: var(--muted); font-size: 0.85rem; }
+
+.quiz-item {
+  margin-bottom: 1.2rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.quiz-item .q { font-weight: 700; margin-bottom: 0.6rem; direction: ltr; text-align: left; }
+.quiz-item label {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  direction: ltr;
+  text-align: left;
+}
+.quiz-item label:hover { background: var(--primary-light); }
+.quiz-result { margin-top: 1rem; font-weight: 700; font-size: 1.1rem; }
+
+.grammar-block {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--primary-light);
+}
+.grammar-block h3 { color: var(--primary); margin-bottom: 0.5rem; }
+.grammar-block ul { margin-top: 0.5rem; padding-right: 1.2rem; }
+.grammar-block li { direction: ltr; text-align: left; margin-bottom: 0.3rem; }
+
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media print {
+  .tabs, .header-actions, .app-footer, .flashcard-controls, .flashcard-meta { display: none; }
+  .tab-content { display: block !important; }
+  body { background: #fff; }
+}
+
+@media (max-width: 600px) {
+  .brand h1 { font-size: 1rem; }
+  .flashcard { width: 250px; height: 170px; }
+}
