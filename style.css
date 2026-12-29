@@ -343,6 +343,63 @@ body {
 .grammar-block ul { margin-top: 0.5rem; padding-right: 1.2rem; }
 .grammar-block li { direction: ltr; text-align: left; margin-bottom: 0.3rem; }
 
+/* بازی تطبیقی */
+.matching-game {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.matching-column {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.match-item {
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  background: var(--card);
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+.match-item:hover {
+  border-color: var(--primary);
+}
+
+.match-item.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.match-item.correct {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  cursor: default;
+  pointer-events: none;
+}
+
+.match-item.wrong {
+  border-color: var(--danger);
+  background: #fee2e2;
+  color: var(--danger);
+}
+
+.matching-status {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+}
+
 .app-footer {
   text-align: center;
   padding: 1rem;
