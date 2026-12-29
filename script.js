@@ -114,6 +114,89 @@ function renderConversationSentences() {
   });
 }
 
+// ---- بازی تطبیقی ----
+let selectedWordItem = null;
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function initMatchingGame() {
+  const wordsCol = $('#wordsColumn');
+  const defsCol = $('#definitionsColumn');
+  const status = $('#matchingStatus');
+  if (!wordsCol || !defsCol || !window.lessonData || !window.lessonData.matchingGame) return;
+
+  wordsCol.innerHTML = '';
+  defsCol.innerHTML = '';
+  if (status) status.textContent = '';
+  selectedWordItem = null;
+
+  const pairs = window.lessonData.matchingGame;
+  const shuffledWords = shuffleArray(pairs);
+  const shuffledDefs = shuffleArray(pairs);
+
+  shuffledWords.forEach(pair => {
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = pair.word;
+    el.dataset.word = pair.word;
+    el.addEventListener('click', () => {
+      if (el.classList.contains('correct')) return;
+      $$('.match-item.selected').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedWordItem = el;
+    });
+    wordsCol.appendChild(el);
+  });
+
+  shuffledDefs.forEach(pair => {
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = pair.definition;
+    el.dataset.word = pair.word;
+    el.addEventListener('click', () => {
+      if (el.classList.contains('correct')) return;
+      if (!selectedWordItem) {
+        if (status) status.textContent = 'ابتدا یک کلمه را انتخاب کنید.';
+        return;
+      }
+      if (selectedWordItem.dataset.word === el.dataset.word) {
+        selectedWordItem.classList.remove('selected');
+        selectedWordItem.classList.add('correct');
+        el.classList.add('correct');
+        selectedWordItem = null;
+        if (status) status.textContent = '✅ آفرین! درست بود.';
+        checkMatchingWin();
+      } else {
+        el.classList.add('wrong');
+        if (status) status.textContent = '❌ اشتباه بود. دوباره تلاش کنید.';
+        setTimeout(() => el.classList.remove('wrong'), 800);
+      }
+    });
+    defsCol.appendChild(el);
+  });
+}
+
+function checkMatchingWin() {
+  const total = $$('#wordsColumn .match-item').length;
+  const correct = $$('#wordsColumn .match-item.correct').length;
+  const status = $('#matchingStatus');
+  if (correct === total && status) {
+    status.textContent = '🎉 تبریک! همه کلمه‌ها را درست تطبیق دادید!';
+  }
+}
+
+const resetMatching = $('#resetMatching');
+if (resetMatching) {
+  resetMatching.addEventListener('click', initMatchingGame);
+}
+
 // ---- فلش‌کارت ----
 let currentCard = 0;
 const flashcards = window.lessonData ? window.lessonData.vocabulary : [];
@@ -286,6 +369,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderSentences();
   renderFullConversation();
   renderConversationSentences();
+  initMatchingGame();
   renderCard();
   renderFillBlanks();
   renderQuiz();
