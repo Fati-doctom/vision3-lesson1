@@ -631,6 +631,19 @@ Sara: Really?! That's interesting!`,
         "You are hard of hearing, aren't you?"
       ]
     }
+  ],
+
+  matchingGame: [
+    { word: "valuable", definition: "very important or worth a lot" },
+    { word: "sacrifice", definition: "to give up something for someone else" },
+    { word: "respect", definition: "to admire and show honor to someone" },
+    { word: "heritage", definition: "traditions and culture passed from the past" },
+    { word: "belonging", definition: "a feeling of being accepted and connected" },
+    { word: "identity", definition: "who you are and what makes you unique" },
+    { word: "responsibility", definition: "a duty to take care of something" },
+    { word: "generation", definition: "all people born around the same time" },
+    { word: "appreciate", definition: "to be thankful for something" },
+    { word: "elderly", definition: "old people" }
   ]
 };
 
