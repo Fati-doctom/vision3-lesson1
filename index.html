@@ -30,6 +30,7 @@
     <button class="tab active" data-tab="reading-full">📖 ریدینگ کامل</button>
     <button class="tab" data-tab="reading-sentence">🔍 ریدینگ جمله‌به‌جمله</button>
     <button class="tab" data-tab="conversation">💬 مکالمه</button>
+    <button class="tab" data-tab="matching-game">🎮 بازی تطبیقی</button>
     <button class="tab" data-tab="flashcards">🃏 فلش‌کارت</button>
     <button class="tab" data-tab="fill-blanks">✏️ جای خالی</button>
     <button class="tab" data-tab="quiz">📝 آزمون</button>
@@ -62,6 +63,19 @@
         <h2>مکالمه جمله‌به‌جمله</h2>
         <p class="hint">روی هر جمله کلیک کنید تا معنی و کلمات مهم آن ظاهر شود.</p>
         <div id="conversationSentenceList" class="sentence-list"></div>
+      </div>
+    </section>
+
+    <section id="matching-game" class="tab-content">
+      <div class="card">
+        <h2>بازی تطبیقی: کلمه و تعریف</h2>
+        <p class="hint">روی یک کلمه کلیک کنید، سپس روی تعریف یا مترادف درست آن کلیک کنید.</p>
+        <div class="matching-game">
+          <div class="matching-column" id="wordsColumn"></div>
+          <div class="matching-column" id="definitionsColumn"></div>
+        </div>
+        <div class="matching-status" id="matchingStatus"></div>
+        <button id="resetMatching" class="btn primary" style="margin-top:1rem;">شروع دوباره</button>
       </div>
     </section>
 
